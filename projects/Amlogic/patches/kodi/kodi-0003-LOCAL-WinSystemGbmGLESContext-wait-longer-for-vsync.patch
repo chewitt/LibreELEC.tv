@@ -1,0 +1,28 @@
+From a048d3dc22db463f065467591de5cfee94bbcf6c Mon Sep 17 00:00:00 2001
+From: Christian Hewitt <christianshewitt@gmail.com>
+Date: Sun, 23 Jan 2022 07:38:32 +0000
+Subject: [PATCH 3/9] LOCAL: WinSystemGbmGLESContext: wait longer for vsync
+
+Waiting longer for vsync improves idle CPU consumption on ARM devices
+
+Signed-off-by: Christian Hewitt <christianshewitt@gmail.com>
+---
+ xbmc/windowing/gbm/WinSystemGbmGLESContext.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/xbmc/windowing/gbm/WinSystemGbmGLESContext.cpp b/xbmc/windowing/gbm/WinSystemGbmGLESContext.cpp
+index ba9c7b2be7..b2fb6a7415 100644
+--- a/xbmc/windowing/gbm/WinSystemGbmGLESContext.cpp
++++ b/xbmc/windowing/gbm/WinSystemGbmGLESContext.cpp
+@@ -182,7 +182,7 @@ void CWinSystemGbmGLESContext::PresentRender(bool rendered, bool videoLayer)
+   }
+   else
+   {
+-    KODI::TIME::Sleep(10ms);
++    KODI::TIME::Sleep(40ms);
+   }
+ 
+   if (m_dispReset && m_dispResetTimer.IsTimePast())
+-- 
+2.43.0
+
